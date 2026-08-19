@@ -202,35 +202,35 @@ export const Cart: React.FC = () => {
               exit={{ x: '100%' }}
               className="fixed inset-0 z-[101] flex flex-col bg-white/95 backdrop-blur-xl shadow-2xl"
             >
-              <div className="flex items-center justify-between border-b p-6">
-                <div className="flex items-center gap-3">
-                  <ShoppingBasket className="h-8 w-8 text-[#ec131e]" />
-                  <h2 className="text-3xl font-black italic text-neutral-900">Tu pedido</h2>
+              <div className="flex items-center justify-between border-b p-4 sm:p-6">
+                <div className="flex items-center gap-2 sm:gap-3">
+                  <ShoppingBasket className="h-6 w-6 sm:h-8 sm:w-8 text-[#ec131e]" />
+                  <h2 className="text-xl sm:text-3xl font-black italic text-neutral-900">Tu pedido</h2>
                 </div>
-                <button type="button" onClick={toggleCart} className="rounded-full p-3 transition-colors hover:bg-neutral-100">
-                  <X className="h-8 w-8 text-neutral-500" />
+                <button type="button" onClick={toggleCart} className="rounded-full p-2 sm:p-3 transition-colors hover:bg-neutral-100">
+                  <X className="h-6 w-6 sm:h-8 sm:w-8 text-neutral-500" />
                 </button>
               </div>
 
-              <div className="no-scrollbar flex-1 min-h-0 space-y-6 overflow-y-auto p-6">
+              <div className="no-scrollbar flex-1 min-h-0 space-y-4 sm:space-y-6 overflow-y-auto p-4 sm:p-6">
                 {items.length === 0 ? (
-                  <div className="flex h-full flex-col items-center justify-center space-y-8 text-center">
-                    <div className="opacity-50 flex flex-col items-center space-y-6">
-                      <ShoppingBasket className="h-32 w-32" />
-                      <p className="text-3xl font-black">Tu carrito está vacío</p>
+                  <div className="flex h-full flex-col items-center justify-center space-y-6 sm:space-y-8 text-center">
+                    <div className="opacity-50 flex flex-col items-center space-y-4 sm:space-y-6">
+                      <ShoppingBasket className="h-20 w-20 sm:h-32 sm:w-32" />
+                      <p className="text-xl sm:text-3xl font-black">Tu carrito está vacío</p>
                     </div>
                     <button
                       type="button"
                       onClick={toggleCart}
-                      className="px-10 py-5 text-xl uppercase tracking-wide bg-slate-100 text-slate-600 font-black rounded-[2rem] hover:bg-slate-200 transition-colors"
+                      className="px-8 sm:px-10 py-4 sm:py-5 text-base sm:text-xl uppercase tracking-wide bg-slate-100 text-slate-600 font-black rounded-2xl sm:rounded-[2rem] hover:bg-slate-200 transition-colors"
                     >
                       Seguir comprando
                     </button>
                   </div>
                 ) : (
                   items.map((item) => (
-                    <div key={item.cod_prod} className="group flex gap-4">
-                      <div className="h-32 w-32 flex-shrink-0 flex items-center justify-center p-2 bg-white rounded-2xl border border-slate-100 shadow-sm">
+                    <div key={item.cod_prod} className="group flex gap-3 sm:gap-4">
+                      <div className="h-20 w-20 sm:h-32 sm:w-32 flex-shrink-0 flex items-center justify-center p-1.5 sm:p-2 bg-white rounded-xl sm:rounded-2xl border border-slate-100 shadow-sm">
                         <img
                           src={getImageUrl(item.imagen_prod) || '/placeholder.png'}
                           alt={item.nom_prod}
@@ -238,38 +238,38 @@ export const Cart: React.FC = () => {
                         />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <h4 className="line-clamp-1 text-2xl font-black text-neutral-800">{item.nom_prod}</h4>
+                        <h4 className="line-clamp-1 text-base sm:text-2xl font-black text-neutral-800">{item.nom_prod}</h4>
                         {item.desc_prod && (
-                          <p className="text-sm text-neutral-400 font-semibold line-clamp-2 mt-1">{item.desc_prod}</p>
+                          <p className="text-xs sm:text-sm text-neutral-400 font-semibold line-clamp-1 sm:line-clamp-2 mt-0.5 sm:mt-1">{item.desc_prod}</p>
                         )}
-                        <p className="text-2xl font-black text-strawberry-red mt-2">
+                        <p className="text-base sm:text-2xl font-black text-strawberry-red mt-1 sm:mt-2">
                           ${(item.precio_prod * item.cantidad).toLocaleString('es-CO')}
                         </p>
 
-                        <div className="mt-4 flex items-center gap-6">
-                          <div className="flex items-center gap-4 rounded-2xl bg-neutral-100 px-3 py-2">
+                        <div className="mt-2 sm:mt-4 flex items-center gap-3 sm:gap-6">
+                          <div className="flex items-center gap-2 sm:gap-4 rounded-xl sm:rounded-2xl bg-neutral-100 px-2 sm:px-3 py-1 sm:py-2">
                             <button
                               type="button"
                               onClick={() => updateQuantity(item.cod_prod, -1)}
-                              className="p-2 transition-colors hover:text-strawberry-red"
+                              className="p-1 sm:p-2 transition-colors hover:text-strawberry-red"
                             >
-                              <Minus className="h-6 w-6" />
+                              <Minus className="h-4 w-4 sm:h-6 sm:w-6" />
                             </button>
-                            <span className="w-8 text-xl text-center font-black">{item.cantidad}</span>
+                            <span className="w-6 sm:w-8 text-base sm:text-xl text-center font-black">{item.cantidad}</span>
                             <button
                               type="button"
                               onClick={() => updateQuantity(item.cod_prod, 1)}
-                              className="p-2 transition-colors hover:text-strawberry-red"
+                              className="p-1 sm:p-2 transition-colors hover:text-strawberry-red"
                             >
-                              <Plus className="h-6 w-6" />
+                              <Plus className="h-4 w-4 sm:h-6 sm:w-6" />
                             </button>
                           </div>
                           <button
                             type="button"
                             onClick={() => removeItem(item.cod_prod)}
-                            className="text-neutral-400 transition-colors hover:text-red-500 p-2"
+                            className="text-neutral-400 transition-colors hover:text-red-500 p-1 sm:p-2"
                           >
-                            <Trash2 className="h-8 w-8" />
+                            <Trash2 className="h-5 w-5 sm:h-8 sm:w-8" />
                           </button>
                         </div>
                       </div>
@@ -318,57 +318,57 @@ export const Cart: React.FC = () => {
               )}
 
               {items.length > 0 && (
-                <div className="space-y-6 border-t bg-neutral-50 p-8">
-                  <p className="text-sm font-black uppercase tracking-widest text-neutral-400">Forma de pago</p>
-                  <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-4 sm:space-y-6 border-t bg-neutral-50 p-4 sm:p-8">
+                  <p className="text-xs sm:text-sm font-black uppercase tracking-widest text-neutral-400">Forma de pago</p>
+                  <div className="grid grid-cols-2 gap-3 sm:gap-4">
                     <button
                       type="button"
                       onClick={() => setPayment('tarjeta')}
-                      className={`flex flex-col items-center justify-center gap-2 p-4 rounded-2xl border-2 transition-all active:scale-[0.98] ${
+                      className={`flex flex-col items-center justify-center gap-1.5 sm:gap-2 p-3 sm:p-4 rounded-xl sm:rounded-2xl border-2 transition-all active:scale-[0.98] ${
                         payment === 'tarjeta'
                           ? 'border-[#ec131e] bg-[#ec131e] text-white shadow-lg shadow-[#ec131e]/30 scale-105'
                           : 'border-slate-200 bg-white text-slate-400 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-500'
                       }`}
                     >
-                      <CreditCard className="w-8 h-8" />
-                      <span className="font-bold text-lg">Tarjeta</span>
+                      <CreditCard className="w-6 h-6 sm:w-8 sm:h-8" />
+                      <span className="font-bold text-sm sm:text-lg">Tarjeta</span>
                     </button>
                     
                     <button
                       type="button"
                       onClick={() => setPayment('digital')}
-                      className={`flex flex-col items-center justify-center gap-2 p-4 rounded-2xl border-2 transition-all active:scale-[0.98] ${
+                      className={`flex flex-col items-center justify-center gap-1.5 sm:gap-2 p-3 sm:p-4 rounded-xl sm:rounded-2xl border-2 transition-all active:scale-[0.98] ${
                         payment === 'digital'
                           ? 'border-[#ec131e] bg-[#ec131e] text-white shadow-lg shadow-[#ec131e]/30 scale-105'
                           : 'border-slate-200 bg-white text-slate-400 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-500'
                       }`}
                     >
-                      <Smartphone className="w-8 h-8" />
-                      <span className="font-bold text-lg">Digital</span>
+                      <Smartphone className="w-6 h-6 sm:w-8 sm:h-8" />
+                      <span className="font-bold text-sm sm:text-lg">Digital</span>
                     </button>
                   </div>
 
                   {error && (
-                    <div className="rounded-xl bg-red-50 px-4 py-3 text-xs font-medium text-red-800 ring-1 ring-red-100">
+                    <div className="rounded-xl bg-red-50 px-3 sm:px-4 py-2 sm:py-3 text-xs font-medium text-red-800 ring-1 ring-red-100">
                       {error}
                     </div>
                   )}
 
-                  <div className="flex items-center justify-between text-2xl">
-                    <span className="font-bold text-neutral-500">Total</span>
-                    <span className="text-4xl font-black text-neutral-900">${total.toLocaleString('es-CO')}</span>
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-base sm:text-2xl text-neutral-500">Total</span>
+                    <span className="text-2xl sm:text-4xl font-black text-neutral-900">${total.toLocaleString('es-CO')}</span>
                   </div>
 
-                  <div className="flex flex-col gap-4">
+                  <div className="flex flex-col gap-3 sm:gap-4">
                     <button
                       type="button"
                       disabled={submitting}
                       onClick={() => void handlePreCheckout()}
-                      className="w-full rounded-2xl bg-[#ec131e] py-5 font-black text-white shadow-lg shadow-[#ec131e]/30 hover:bg-[#d0111a] hover:-translate-y-0.5 active:scale-95 transition-all duration-200 disabled:opacity-50 flex items-center justify-center gap-3 text-xl uppercase tracking-wider"
+                      className="w-full rounded-xl sm:rounded-2xl bg-[#ec131e] py-3.5 sm:py-5 font-black text-white shadow-lg shadow-[#ec131e]/30 hover:bg-[#d0111a] hover:-translate-y-0.5 active:scale-95 transition-all duration-200 disabled:opacity-50 flex items-center justify-center gap-2 sm:gap-3 text-base sm:text-xl uppercase tracking-wider"
                     >
                       {submitting ? (
                         <>
-                          <Loader2 className="h-8 w-8 animate-spin" />
+                          <Loader2 className="h-5 w-5 sm:h-8 sm:w-8 animate-spin" />
                           Enviando…
                         </>
                       ) : (
@@ -376,13 +376,13 @@ export const Cart: React.FC = () => {
                       )}
                     </button>
 
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-2 gap-3 sm:gap-4">
                       <button
                         type="button"
                         onClick={toggleCart}
-                        className="rounded-2xl border-2 border-slate-200 py-4 text-lg font-black text-slate-500 transition-all hover:bg-slate-50 hover:text-slate-700 uppercase tracking-wide"
+                        className="rounded-xl sm:rounded-2xl border-2 border-slate-200 py-3 sm:py-4 text-sm sm:text-lg font-black text-slate-500 transition-all hover:bg-slate-50 hover:text-slate-700 uppercase tracking-wide"
                       >
-                        Seguir comprando
+                        Seguir
                       </button>
                       <button
                         type="button"
@@ -390,7 +390,7 @@ export const Cart: React.FC = () => {
                           clearCart();
                           setError(null);
                         }}
-                        className="rounded-2xl border-2 border-red-100 bg-red-50 py-4 text-lg font-black text-red-500 transition-all hover:bg-red-100 hover:text-red-700 uppercase tracking-wide"
+                        className="rounded-xl sm:rounded-2xl border-2 border-red-100 bg-red-50 py-3 sm:py-4 text-sm sm:text-lg font-black text-red-500 transition-all hover:bg-red-100 hover:text-red-700 uppercase tracking-wide"
                       >
                         Vaciar
                       </button>

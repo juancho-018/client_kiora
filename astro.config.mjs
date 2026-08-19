@@ -15,6 +15,7 @@ export default defineConfig({
     plugins: [tailwindcss()],
     // Con PUBLIC_API_URL=/api el navegador pide /api/... al mismo origen; Vite reenvía al gateway.
     server: {
+      allowedHosts: ['.loca.lt'],
       proxy: {
         '/api': {
           target: 'http://127.0.0.1:3000',

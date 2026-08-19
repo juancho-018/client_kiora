@@ -24,7 +24,7 @@ export const WelcomeScreen: React.FC = () => {
       </div>
 
       {/* Content */}
-      <div className="relative h-full flex flex-col items-center justify-center text-white px-6">
+      <div className="relative h-full flex flex-col items-center justify-center text-white px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -32,13 +32,13 @@ export const WelcomeScreen: React.FC = () => {
           className="text-center"
         >
           {/* Logo - Official Vectorized White Image */}
-          <div className="mb-12">
+          <div className="mb-8 sm:mb-12">
             <img 
               src="/logo-kiora-vectorizado-blanco.png" 
               alt="Kiora" 
-              className="w-80 md:w-[450px] mx-auto drop-shadow-2xl"
+              className="w-52 sm:w-80 md:w-[450px] mx-auto drop-shadow-2xl"
             />
-            <p className="text-xl md:text-2xl font-bold tracking-[0.3em] uppercase mt-6 opacity-90 drop-shadow-lg">
+            <p className="text-base sm:text-xl md:text-2xl font-bold tracking-[0.3em] uppercase mt-4 sm:mt-6 opacity-90 drop-shadow-lg">
               Dulcería Los Robles
             </p>
           </div>
@@ -48,26 +48,26 @@ export const WelcomeScreen: React.FC = () => {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => setAppStarted(true)}
-            className="group relative z-50 px-12 py-6 bg-strawberry-red text-white text-2xl font-black rounded-full shadow-[0_20px_50px_rgba(255,59,59,0.3)] transition-all overflow-hidden cursor-pointer"
+            className="group relative z-50 px-8 sm:px-12 py-4 sm:py-6 bg-strawberry-red text-white text-lg sm:text-2xl font-black rounded-full shadow-[0_20px_50px_rgba(255,59,59,0.3)] transition-all overflow-hidden cursor-pointer"
           >
             <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
             <span className="relative">TOCA PARA ORDENAR</span>
           </motion.button>
 
           {/* Languages - Official Programmatic Switching */}
-          <div className="mt-20 relative z-50 flex items-center justify-center gap-6 text-sm font-bold opacity-80">
+          <div className="mt-12 sm:mt-20 relative z-50 flex items-center justify-center gap-4 sm:gap-6 text-xs sm:text-sm font-bold opacity-80">
             <button 
               onClick={() => handleLanguageChange('es')}
               className="hover:text-strawberry-red transition-colors flex items-center gap-2 cursor-pointer p-2"
             >
-              <span className="text-xl font-normal opacity-70">CO</span> Español
+              <span className="text-lg sm:text-xl font-normal opacity-70">CO</span> Español
             </button>
             <div className="w-px h-4 bg-white/30"></div>
             <button 
               onClick={() => handleLanguageChange('en')}
               className="hover:text-strawberry-red transition-colors flex items-center gap-2 cursor-pointer p-2"
             >
-              <span className="text-xl font-normal opacity-70">US</span> English
+              <span className="text-lg sm:text-xl font-normal opacity-70">US</span> English
             </button>
           </div>
         </motion.div>

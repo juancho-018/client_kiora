@@ -1,0 +1,16 @@
+{
+  "name": "Kiora",
+  "short_name": "Kiora",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fefcfa",
+  "theme_color": "#fefcfa",
+  "icons": [
+    {
+      "src": "/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

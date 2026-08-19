@@ -18,6 +18,13 @@ const { title } = Astro.props;
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 		
+		<!-- PWA / Modo Kiosko -->
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+		<meta name="theme-color" content="#ffffff" />
+		<link rel="manifest" href="/manifest.json" />
+		
 		<!-- Google Fonts -->
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,6 +38,13 @@ const { title } = Astro.props;
 					api_key: apiKey
 				});
 			}
+		</script>
+		
+		<!-- Service Worker para instalación PWA -->
+		<script>
+		  if ('serviceWorker' in navigator) {
+			navigator.serviceWorker.register('/sw.js');
+		  }
 		</script>
 	</head>
 	<body class="bg-cream selection:bg-strawberry-red/20 overflow-x-hidden">

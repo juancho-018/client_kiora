@@ -85,9 +85,9 @@ export const KioskApp: React.FC = () => {
         >
           <Header />
           <main className="flex-1 relative z-10">
-            <div className="max-w-7xl mx-auto px-6 pt-24 pb-4">
-              <div className="text-left py-8 px-4">
-                <p className="text-lg text-neutral-500 max-w-xl font-medium leading-relaxed">
+            <div className="max-w-7xl mx-auto px-3 sm:px-6 pt-20 sm:pt-24 pb-2 sm:pb-4">
+              <div className="text-left py-4 sm:py-8 px-2 sm:px-4">
+                <p className="text-sm sm:text-lg text-neutral-500 max-w-xl font-medium leading-relaxed">
                   Explora nuestras delicias tradicionales especialmente para ti.
                 </p>
               </div>
